@@ -1,5 +1,5 @@
 
-# AWS Just-In-Time (JIT) Privileged Access — Reference Implementation 🚀
+# AWS Just-In-Time (JIT) Privileged Access — Reference Implementation
 
 ![Redaction Status](https://img.shields.io/badge/REDACTED-no%20secrets%20or%20tenant%20data-success?label=security&logo=amazonaws)
 [![IaC](https://img.shields.io/badge/IaC-CloudFormation%20%2F%20SAM-blue)]()
@@ -10,8 +10,8 @@
 
 ---
 
-## 🧩 What this project is
-A production-ready reference for **time-bound, auditable privileged access** to AWS accounts using **AWS IAM Identity Center (successor to AWS SSO)**. Requests are approved via **Step Functions** and **EventBridge**, access is granted by a **Lambda** that creates an **account assignment** to a chosen **Permission Set**, and a scheduled revocation ensures automatic expiry. All actions are logged to **CloudTrail** and surfaced in **Security Hub** for continuous assurance.
+## What this project is
+An enterprise reference implementation for **time-bound, auditable privileged access** to AWS accounts using **AWS IAM Identity Center (successor to AWS SSO)**. Requests are approved via **Step Functions** and **EventBridge**, access is granted by a **Lambda** that creates an **account assignment** to a chosen **Permission Set**, and a scheduled revocation ensures automatic expiry. All actions are logged to **CloudTrail** and surfaced in **Security Hub** for continuous assurance.
 
 **Key goals**
 - ⏱️ Least privilege with **JIT elevation** (minutes to hours, not permanent)
@@ -22,7 +22,7 @@ A production-ready reference for **time-bound, auditable privileged access** to 
 
 ---
 
-## 🗺️ Architecture 
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -47,7 +47,7 @@ flowchart LR
 
 ---
 
-## 🔄 Lifecycle Stages
+## Lifecycle Stages
 
 1. **Plan** — Define permission sets, target accounts, max durations, approver groups, and break-glass policy.
 2. **Build** — Deploy core stack (EventBridge bus, Step Functions, Lambdas, IAM roles, log groups). Register parameters (SSM/Secrets Manager).
@@ -60,7 +60,7 @@ flowchart LR
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 .
@@ -84,7 +84,7 @@ flowchart LR
 
 ---
 
-## 🛠️ Quick Start (local)
+## Quick Start (local)
 
 ```bash
 # 1) Create and activate a Python venv for Lambda deps (optional)
@@ -99,19 +99,19 @@ aws sts get-caller-identity
 
 ---
 
-## ✅ Non-Goals / Out-of-Scope
+## Non-Goals / Out-of-Scope
 - No hard-coded account IDs, ARNs, or emails in this repository.
 - No sample noise: all examples are **minimal** and **redacted**.
 - SCIM/IdP provisioning is assumed present and managed outside this stack.
 
 ---
 
-## 🔏 Security Notes
+## Security Notes
 - **Secrets**: Use AWS Secrets Manager / SSM Parameter Store; never commit secrets.
 - **Policies**: Permission sets should be **least privilege**, split by duty (e.g., `ReadOnly`, `PowerUserScoped`, `BreakGlassLimited`).
 - **Logging**: Lambda logs retained 90d+; CloudTrail org-trail active; Security Hub enabled in all regions in scope.
 
 ---
 
-## 📜 License
+## License
 MIT — see `LICENSE` if you add one.
